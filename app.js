@@ -85,7 +85,7 @@ store.on("error", ()=>{
 })
 
 const sessionOptions ={
-  // store: store,
+  store: store,
   secret: process.env.SECRET,
   resave:false,
   saveUninitialized:true,
