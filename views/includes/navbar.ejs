@@ -1,0 +1,96 @@
+<style>
+  .left-nav {
+    display: flex;
+  }
+
+  .logo-name {
+    margin-right: 7rem;
+  }
+
+  .bar-icon {
+    background-color: white !important;
+    border: none !important;
+    color: black !important;
+    font-size: 1.5rem !important;
+    display: none;
+  }
+
+  .search-input {
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 0.8rem;
+  }
+
+  .btn-search {
+    background-color: #fe424d;
+    color: rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    border-radius: 25px;
+    padding: 0 1rem;
+  }
+
+  .btn-search:hover {
+    color: #fe424d;
+    border: 1px solid #fe424d;
+  }
+
+  .btn-search i {
+    margin-right: 0.5rem;
+
+  }
+
+  @media (max-width:760px) {
+    .bar-icon {
+      display: inline;
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <div class="left-nav">
+      <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+      <div class="navbar-nav">
+        <a class="nav-link logo-name" href="/listings">Explore</a>
+      </div>
+
+    </div>
+
+    <button class="btn btn-primary bar-icon" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+      aria-controls="offcanvasRight"><i class="fa-solid fa-bars"></i></button>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+      <div class="offcanvas-header">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+
+
+
+
+
+        <div class="navbar-nav ms-auto search-nav">
+          <form class="d-flex" role="search" action="/listings/search" method="GET">
+            <input class="form-control me-2 search-input" type="search" name="location"
+              placeholder="Search destinations" required />
+            <button class="btn btn-search" type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+          </form>
+        </div>
+
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="/listings/new">Airbnb your home</a>
+          <% if (typeof currUser==='undefined' || !currUser) { %>
+            <a class="nav-link active" href="/signup"><b>SignUp</b></a>
+            <a class="nav-link" href="/login"><b>LogIn</b></a>
+            <% } %>
+              <% if (typeof currUser !=='undefined' && currUser) { %>
+                <a class="nav-link" href="/logout">Logout</a>
+                <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

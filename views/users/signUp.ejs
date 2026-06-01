@@ -1,0 +1,47 @@
+<% layout('layouts/boilerplate') %>
+<div class="row mt-4">
+  <h3 class="col-6 offset-3">SignUp on Wanderlust</h3>
+  <div class="col-6 offset-3">
+    <form action="/signup" method="POST" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="username" class="form-label">Username:</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Username is required</div>
+        <div class="valid-feedback">Looks Good!</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input
+          type="text"
+          id="email"
+          name="email"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Email is required</div>
+        <div class="valid-feedback">Looks Good!</div>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          pattern="^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}$"
+          title="Must be at least 8 characters, with one number and one special character."
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Must be at least 8 characters, with one number and one special character.</div>
+        <div class="valid-feedback">Looks Good!</div>
+      </div>
+      <button class="btn btn-success">SignUp</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,314 @@
+<% layout('layouts/boilerplate') %>
+  <style>
+    #filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      gap: 1rem;
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    .filter-icons {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 2rem;
+      width: 80%;
+      flex: 1;
+      scrollbar-width: none;
+      /* Firefox */
+    }
+
+    .filter {
+      opacity: 0.7;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .filter:hover {
+      opacity: 1;
+    }
+
+    .filter-icons::-webkit-scrollbar {
+      display: none;
+      /* Chrome, Edge */
+    }
+
+    .scroll-btn {
+      background-color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 0.5rem;
+      color: #fe424d;
+      transition: 0.2s ease;
+    }
+
+    .scroll-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Optional: adjust arrow position if you want them over the icons */
+    .scroll-btn.left {
+      position: relative;
+    }
+
+    .scroll-btn.right {
+      position: relative;
+    }
+
+    .tax-info {
+      display: none;
+    }
+
+    .tax-switch {
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      border: 1px solid #fe424d;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-right: 1rem;
+    }
+
+    .switch-text {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .switch-text label {
+      margin: 0;
+      white-space: nowrap;
+      /* keep the label in one line */
+    }
+
+    .form-check-input:checked {
+      cursor: pointer;
+      background-color: #fe424d;
+      border-color: #fe424d;
+    }
+
+    .form-check-input:focus {
+      box-shadow: 0 0 0 0.25rem rgba(254, 66, 77, 0.25);
+      /* red glow with transparency */
+      border-color: #fe424d;
+      color: #fe424d;
+      /* border color red */
+    }
+
+    .form-check-input:not(:checked) {
+      cursor: pointer;
+      background-color: white;
+      /* light gray background */
+      border-color: #fe424d;
+    }
+
+    .form-check-input:checked::before {
+      background-color: white;
+      /* change this if you want a colored circle */
+    }
+
+    @media (max-width: 760px) {
+      #filters {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        -webkit-overflow-scrolling: touch;
+        padding-left: 1rem;
+      }
+
+      .filter-icons {
+        flex-wrap: nowrap;
+        /* wrap band kar diya */
+        overflow-x: auto;
+        /* horizontal scroll enable */
+        white-space: nowrap;
+        /* ek hi line me items */
+        scroll-behavior: smooth;
+        /* smooth scrolling */
+      }
+
+      .filter {
+        cursor: pointer;
+        flex: 0 0 10%;
+        /* ek item roughly 40% width lega (2-3 visible) */
+        text-align: center;
+      }
+
+      #filters::-webkit-scrollbar {
+        display: none;
+        /* scrollbar hide kar diya */
+      }
+
+      .filter-icons {
+        gap: 1rem;
+        /* kam space between icons */
+      }
+
+      .filter i {
+        font-size: 0.8rem;
+        /* icons chhote */
+      }
+
+      .filter p {
+        font-size: 0.75rem;
+        /* text smaller */
+      }
+
+      .scroll-btn {
+        font-size: 1rem;
+        padding: 0.3rem 0.5rem;
+      }
+
+      .scroll-btn.right {
+        margin-right: 0;
+      }
+
+      .tax-switch {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.35rem;
+        height: 2rem;
+      }
+    }
+  </style>
+
+  <div id="filters">
+    <button class="scroll-btn left" id="leftBtn">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="filter-icons" id="iconScroll">
+      <div class="filter" data-category="trending">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </div>
+      <div class="filter" data-category="room">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Room</p>
+      </div>
+      <div class="filter" data-category="iconic cities">
+        <div><i class="fa-regular fa-building"></i></div>
+        <p>Iconic cities</p>
+      </div>
+      <div class="filter" data-category="castle">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castle</p>
+      </div>
+      <div class="filter" data-category="awazing pool">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing Pools</p>
+      </div>
+      <div class="filter" data-category="camping">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>Campings</p>
+      </div>
+      <div class="filter" data-category="farms">
+        <div><i class="fa-solid fa-cow"></i></div>
+        <p>Farms</p>
+      </div>
+      <div class="filter" data-category="arctic">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+        <p>Arctic</p>
+      </div>
+    </div>
+    <button class="scroll-btn right" id="rightBtn">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="tax-switch">
+      <div class="form-check form-switch switch-text">
+        <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault" />
+        <label class="form-check-label" for="switchCheckDefault">Display total after taxes
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-layout row row-cols-lg-3 row-cols-md-3 row-cols-sm-1 mt-3" id="listingsContainer">
+    <%for(let listing of allListings){%>
+      <a href="/listings/<%= listing._id %>" class="listing-links">
+        <div class="card col listing-card">
+          <img src="<%= listing.image && listing.image.url 
+        ? listing.image.url 
+        : (listing.image && listing.image[0] && listing.image[0].url 
+          ? listing.image[0].url 
+          : '/images/default.jpg') %>" class="card-img-top" alt="listing image" />
+
+          <div class="card-img-overlay"></div>
+          <div class="card-body">
+            <p class="card-text">
+              <b>
+                <%= listing.title %> <br />
+              </b>
+              &#8377;<%= listing.price.toLocaleString('en-IN') %>
+                <i class="tax-info">&nbsp; +18% GST</i>
+            </p>
+          </div>
+        </div>
+      </a>
+      <%}%>
+        <% if(allListings.length===0){ %>
+          <h3 class="text-center mt-4">
+            No listings found for this location.
+          </h3>
+          <% } %>
+  </div>
+  <script>
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("click", () => {
+      let taxInfo = document.getElementsByClassName("tax-info");
+      for (info of taxInfo) {
+        if (info.style.display != "inline") {
+          info.style.display = "inline";
+        } else {
+          info.style.display = "none";
+        }
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const rightArrow = document.getElementById("rightBtn");
+      const leftArrow = document.getElementById("leftBtn");
+
+      if (rightArrow && leftArrow) {
+        rightArrow.addEventListener("click", () => {
+          document.getElementById("iconScroll").scrollLeft += 200;
+        });
+        leftArrow.addEventListener("click", () => {
+          document.getElementById("iconScroll").scrollLeft -= 200;
+        });
+      }
+    });
+
+    // On icon click, reload page with filter query param
+    document.querySelectorAll(".filter").forEach((filterEl) => {
+      filterEl.addEventListener("click", () => {
+        const category = filterEl.getAttribute("data-category");
+        // Reload page with ?filter=category
+        const url = new URL(window.location);
+        if (url.searchParams.get("filter") === category) {
+          // If already filtered on this category, remove filter on second click (toggle off)
+          url.searchParams.delete("filter");
+        } else {
+          url.searchParams.set("filter", category);
+        }
+        window.location = url.toString();
+      });
+    });
+
+    // Highlight active filter if present in the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeFilter = urlParams.get("filter");
+    if (activeFilter) {
+      document.querySelectorAll(".filter").forEach((filterEl) => {
+        if (filterEl.getAttribute("data-category") === activeFilter) {
+          filterEl.style.opacity = "1";
+        } else {
+          filterEl.style.opacity = "0.5";
+        }
+      });
+    }
+  </script>

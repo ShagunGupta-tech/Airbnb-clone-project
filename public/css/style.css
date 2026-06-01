@@ -1,0 +1,117 @@
+/* body{
+    background-color: pink; 
+} */
+
+.navbar {
+  height: 5rem;
+  background-color: white;
+}
+
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
+}
+.nav-link {
+  color: #222222 !important;
+}
+
+.main-title {
+  text-align: center !important;
+  margin: 2rem 0 !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  color: #fe424d !important;
+}
+
+/*Cards*/
+.card-layout {
+  display: flex !important;
+  justify-content: center !important;
+  /* overflow: hidden !important; */
+}
+.listing-card {
+  max-width: 600px !important;
+  border: none !important;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  margin: 1rem !important;
+  padding: 0 !important;
+  height: 400px !important;
+  border-radius: 1rem !important;
+}
+.card-img-top {
+  border-radius: 1rem 1rem 0 0 !important;
+  width: 100% !important;
+  height: 20rem !important;
+  object-fit: cover !important;
+}
+.card-body {
+  padding: 0.5rem !important;
+}
+.card-text {
+  font-weight: 400 !important;
+}
+.card-text b {
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* show only 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+.listing-card:hover {
+  transform: scale(1.02);
+  transition: 0.3s ease;
+}
+.listing-links {
+  text-decoration: none !important;
+}
+.card-img-overlay {
+  opacity: 0 !important;
+}
+.card-img-overlay:hover {
+  opacity: 0.2 !important;
+  background-color: white !important;
+}
+/* Card Show */
+.card-show {
+  max-width: 40rem !important;
+  margin-bottom: 1rem ;
+}
+
+/* footer */
+.f-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  height: 14rem;
+  margin-top: 4rem;
+  background-color: rgb(211, 211, 211);
+  left: 0;
+}
+a {
+  text-decoration: none !important;
+  color: white !important;
+}
+.show-btn {
+  display: flex !important;
+  gap: 1rem !important;
+  margin-top: 1rem !important;
+}
+.edit-btn {
+  color: white !important;
+  background-color: #fe424d !important;
+  border: none !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+}
+.del-btn {
+  color: black !important;
+  background-color: rgb(209, 209, 209) !important;
+  border: none !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+}
