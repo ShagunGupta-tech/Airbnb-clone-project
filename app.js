@@ -31,6 +31,7 @@ main()
 async function main() {
    try {
     await mongoose.connect(DB_URL);
+    
     console.log("Connected to MONOGODB");
   } catch (err) {
     console.error("MongoDB Connection Error:", err);
@@ -115,6 +116,10 @@ app.use((req, res, next)=>{
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use('/', userRouter);
+
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page not Found!"));
